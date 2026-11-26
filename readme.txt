@@ -3,9 +3,9 @@ Contributors: puikepixels
 Donate link: https://puikepixels.com
 Tags: link in bio, links page, social links, click tracking, bio link
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,9 @@ If `puikepixels-links-hub/` conflicts with something else in your theme, change 
 
 == Changelog ==
 
+= 1.0.4 =
+* Tested up to WordPress 7.2.
+
 = 1.0.3 =
 * Added an "Overriding templates" documentation section.
 * Added Dutch (nl_NL) and English (en_US) translation files.
@@ -103,6 +106,9 @@ If `puikepixels-links-hub/` conflicts with something else in your theme, change 
 * Initial release: public link page, drag-and-drop builder, theming, scheduling and click analytics.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Compatibility update for WordPress 7.2, no functional changes.
 
 = 1.0.3 =
 Adds template override docs and Dutch/English translations, no functional changes.
