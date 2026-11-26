@@ -13,6 +13,13 @@ const META_BIO = '_pp_bio';
 const META_THEME_PRESET = '_pp_theme_preset';
 const META_THEME_ACCENT = '_pp_theme_accent';
 const META_BACKGROUND_ID = '_pp_background_id';
+const META_BUTTON_RADIUS = '_pp_button_radius';
+const META_CARD_RADIUS = '_pp_card_radius';
+
+// Defaults match the radii hard-coded in frontend.css before these settings existed.
+const DEFAULT_BUTTON_RADIUS = 12;
+const DEFAULT_CARD_RADIUS = 24;
+const MAX_RADIUS = 100;
 
 const THEME_PRESETS = [
     'light' => ['bg' => '#f4f4f5', 'fg' => '#18181b', 'accent' => '#18181b'],
@@ -180,6 +187,35 @@ function get_theme_accent(int $post_id): string
 function get_background_id(int $post_id): int
 {
     return (int) get_post_meta($post_id, META_BACKGROUND_ID, true);
+}
+
+function get_button_radius(int $post_id): int
+{
+    return get_radius($post_id, META_BUTTON_RADIUS, DEFAULT_BUTTON_RADIUS);
+}
+
+function get_card_radius(int $post_id): int
+{
+    return get_radius($post_id, META_CARD_RADIUS, DEFAULT_CARD_RADIUS);
+}
+
+/**
+ * Falls back to the default when nothing is stored, so pages saved before this setting existed keep their look.
+ */
+function get_radius(int $post_id, string $meta_key, int $default): int
+{
+    $value = get_post_meta($post_id, $meta_key, true);
+
+    if (! is_numeric($value)) {
+        return $default;
+    }
+
+    return sanitize_radius($value);
+}
+
+function sanitize_radius(mixed $value): int
+{
+    return min(MAX_RADIUS, max(0, (int) $value));
 }
 
 function get_background_image_url(int $post_id): string

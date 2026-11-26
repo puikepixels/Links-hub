@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-26
+
+### Added
+
+- Corner radius settings (in px, 0–100) in the Appearance box, separately for the link buttons and for the background panel. Defaults (12 px and 24 px) match the previous fixed radii, so existing pages look unchanged after updating.
+
+### Fixed
+
+- Added the missing `Plural-Forms` header to the `nl_NL` and `en_US` translation files.
+
 ## [1.0.4] - 2026-11-26
 
 ### Changed

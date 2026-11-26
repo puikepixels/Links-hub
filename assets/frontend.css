@@ -34,7 +34,7 @@
     background: rgba(var(--pp-bg-rgb, 244, 244, 245), 0.88);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-radius: 24px;
+    border-radius: var(--pp-card-radius, 24px);
     padding: 32px 24px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
 }
@@ -101,7 +101,7 @@
     width: 100%;
     box-sizing: border-box;
     padding: 14px 20px;
-    border-radius: 12px;
+    border-radius: var(--pp-button-radius, 12px);
     background: var(--pp-accent, #2563eb);
     color: var(--pp-bg, #fff);
     text-decoration: none;

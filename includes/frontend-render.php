@@ -67,6 +67,12 @@ function theme_inline_style(int $post_id): string
         $b
     );
 
+    $style .= sprintf(
+        ' --pp-button-radius: %dpx; --pp-card-radius: %dpx;',
+        get_button_radius($post_id),
+        get_card_radius($post_id)
+    );
+
     $background_url = get_background_image_url($post_id);
 
     if ($background_url !== '') {

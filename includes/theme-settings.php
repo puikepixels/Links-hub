@@ -35,6 +35,8 @@ function render_theme_meta_box(\WP_Post $post): void
     $accent = get_theme_accent($post->ID);
     $background_id = get_background_id($post->ID);
     $background_thumb = $background_id > 0 ? wp_get_attachment_image_url($background_id, 'medium') : '';
+    $button_radius = get_button_radius($post->ID);
+    $card_radius = get_card_radius($post->ID);
     ?>
     <div class="pp-links-hub-theme-box">
         <p class="pp-links-hub-field">
@@ -66,8 +68,43 @@ function render_theme_meta_box(\WP_Post $post): void
                 >
             </p>
         </div>
+        <div class="pp-links-hub-field-row">
+            <p class="pp-links-hub-field">
+                <label for="pp-links-hub-button-radius"><?php esc_html_e('Hoekronding knoppen (px)', 'puikepixels-links-hub'); ?></label>
+                <input
+                    type="number"
+                    id="pp-links-hub-button-radius"
+                    name="pp_button_radius"
+                    class="small-text"
+                    min="0"
+                    max="<?php echo esc_attr((string) MAX_RADIUS); ?>"
+                    step="1"
+                    value="<?php echo esc_attr((string) $button_radius); ?>"
+                >
+            </p>
+            <p class="pp-links-hub-field">
+                <label for="pp-links-hub-card-radius"><?php esc_html_e('Hoekronding achtergrondvlak (px)', 'puikepixels-links-hub'); ?></label>
+                <input
+                    type="number"
+                    id="pp-links-hub-card-radius"
+                    name="pp_card_radius"
+                    class="small-text"
+                    min="0"
+                    max="<?php echo esc_attr((string) MAX_RADIUS); ?>"
+                    step="1"
+                    value="<?php echo esc_attr((string) $card_radius); ?>"
+                >
+            </p>
+        </div>
         <p class="description">
-            <?php esc_html_e('De avatar stel je hiernaast in via de Avatar-box.', 'puikepixels-links-hub'); ?>
+            <?php
+            printf(
+                /* translators: 1: default button radius in px, 2: default background panel radius in px. */
+                esc_html__('0 geeft rechte hoeken. Standaard: %1$d px voor knoppen, %2$d px voor het achtergrondvlak (alleen zichtbaar bij een achtergrondafbeelding).', 'puikepixels-links-hub'),
+                (int) DEFAULT_BUTTON_RADIUS,
+                (int) DEFAULT_CARD_RADIUS
+            );
+            ?>
         </p>
 
         <div class="pp-links-hub-field pp-links-hub-background-field">
@@ -140,6 +177,26 @@ function save_theme_meta_box(int $post_id): void
 
         if (preg_match('/^#[0-9a-fA-F]{3,6}$/', $accent)) {
             update_post_meta($post_id, META_THEME_ACCENT, $accent);
+        }
+    }
+
+    $radius_fields = [
+        'pp_button_radius' => META_BUTTON_RADIUS,
+        'pp_card_radius' => META_CARD_RADIUS,
+    ];
+
+    foreach ($radius_fields as $field => $meta_key) {
+        if (! isset($_POST[$field])) {
+            continue;
+        }
+
+        $radius = sanitize_text_field(wp_unslash($_POST[$field]));
+
+        // An emptied field falls back to the default instead of becoming 0.
+        if (is_numeric($radius)) {
+            update_post_meta($post_id, $meta_key, sanitize_radius($radius));
+        } else {
+            delete_post_meta($post_id, $meta_key);
         }
     }
 
